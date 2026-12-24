@@ -1,6 +1,6 @@
 # MY NVIM CONFURATION
 
-## Works well with neovide
+## Works well with neovide (Graphical interface for nvim)
 
 A personal [LazyVim](https://www.lazyvim.org/)-based Neovim setup built on [lazy.nvim](https://github.com/folke/lazy.nvim), with an integrated code runner, auto-building debuggers, AI assistants.
 
