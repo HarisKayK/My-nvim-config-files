@@ -1,4 +1,6 @@
-# My-nvim-config-files
+# MY NVIM CONFURATION
+
+## Works well with neovide
 
 A personal [LazyVim](https://www.lazyvim.org/)-based Neovim setup built on [lazy.nvim](https://github.com/folke/lazy.nvim), with an integrated code runner, auto-building debuggers, AI assistants.
 
@@ -25,18 +27,18 @@ nvim
 
 `lua/config/settings.lua` is the main switchboard; most behavior can be changed there without touching plugin specs:
 
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `theme` | `tokyonight-night` | Startup colorscheme |
-| `indent` | `2` | Tab/shift width with `expandtab` |
-| `relative_numbers`, `wrap` | `true` | Editor display options |
-| `transparent` | `false` | Transparent backgrounds in supported themes |
-| `auto_save` | `true` | Save on `InsertLeave` / `TextChanged` |
-| `format_on_save` | `true` | Sets `vim.g.autoformat` |
-| `inlay_hints` | `false` | LSP inlay hints |
-| `external_drive` | `/run/media/haris/New Volume` | Target for `:Hdd` |
-| `features` | all `true` | Toggle `runner`, `dap`, `copilot`, `opencode`, `color_picker`, `database`, `live_server`, `vim_be_good` |
-| `neovide` | JetBrainsMono Nerd Font:h16 | Font and cursor/scroll animation lengths |
+| Setting                    | Default                       | Purpose                                                                                                 |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `theme`                    | `tokyonight-night`            | Startup colorscheme                                                                                     |
+| `indent`                   | `2`                           | Tab/shift width with `expandtab`                                                                        |
+| `relative_numbers`, `wrap` | `true`                        | Editor display options                                                                                  |
+| `transparent`              | `false`                       | Transparent backgrounds in supported themes                                                             |
+| `auto_save`                | `true`                        | Save on `InsertLeave` / `TextChanged`                                                                   |
+| `format_on_save`           | `true`                        | Sets `vim.g.autoformat`                                                                                 |
+| `inlay_hints`              | `false`                       | LSP inlay hints                                                                                         |
+| `external_drive`           | `/run/media/haris/New Volume` | Target for `:Hdd`                                                                                       |
+| `features`                 | all `true`                    | Toggle `runner`, `dap`, `copilot`, `opencode`, `color_picker`, `database`, `live_server`, `vim_be_good` |
+| `neovide`                  | JetBrainsMono Nerd Font:h16   | Font and cursor/scroll animation lengths                                                                |
 
 The active colorscheme is persisted to `stdpath("data")/colorscheme` on every `ColorScheme` event and restored on startup, so `<leader>uC` changes survive restarts.
 
@@ -67,32 +69,32 @@ colors/nocturne.lua           compiled colorscheme entry point
 
 Press `<leader>?` or run `:Shortcuts` for the full in-editor cheat sheet (LazyVim's `<leader>` is Space).
 
-| Key | Action |
-| --- | --- |
-| `<F5>` | Run code, or continue the active debug session |
-| `<leader>rc` / `<leader>rr` | Run code with arguments / re-run with last arguments |
-| `<leader>?` | Show shortcuts window |
-| `<leader>uC` | Pick colorscheme (saved automatically) |
-| `<leader>cp` / `<leader>cc` / `<leader>ch` | Color picker / convert / toggle highlighter |
-| `<leader>ot` | Toggle opencode side panel |
-| `<leader>oa` / `<leader>os` | Ask opencode about cursor/selection / opencode actions |
-| `<leader>hs` / `<leader>hx` | Start / stop live server (port 8080) |
-| `<C-/>` / `<C-_>` | Toggle comment |
-| `<C-d>` / `<C-u>`, `n` / `N` | Scroll or jump and center |
-| `<F9>` / `<leader>dB` | Toggle breakpoint / conditional breakpoint |
-| `<F10>` / `<F11>` / `<F12>` | Step over / into / out |
-| `<S-F5>` / `<leader>dt` | Terminate debugger |
-| `<M-l>` / `<M-]>` / `<M-[>` | Accept / next / previous Copilot suggestion |
-| `<A-CR>` (Neovide) | Toggle fullscreen |
+| Key                                        | Action                                                 |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `<F5>`                                     | Run code, or continue the active debug session         |
+| `<leader>rc` / `<leader>rr`                | Run code with arguments / re-run with last arguments   |
+| `<leader>?`                                | Show shortcuts window                                  |
+| `<leader>uC`                               | Pick colorscheme (saved automatically)                 |
+| `<leader>cp` / `<leader>cc` / `<leader>ch` | Color picker / convert / toggle highlighter            |
+| `<leader>ot`                               | Toggle opencode side panel                             |
+| `<leader>oa` / `<leader>os`                | Ask opencode about cursor/selection / opencode actions |
+| `<leader>hs` / `<leader>hx`                | Start / stop live server (port 8080)                   |
+| `<C-/>` / `<C-_>`                          | Toggle comment                                         |
+| `<C-d>` / `<C-u>`, `n` / `N`               | Scroll or jump and center                              |
+| `<F9>` / `<leader>dB`                      | Toggle breakpoint / conditional breakpoint             |
+| `<F10>` / `<F11>` / `<F12>`                | Step over / into / out                                 |
+| `<S-F5>` / `<leader>dt`                    | Terminate debugger                                     |
+| `<M-l>` / `<M-]>` / `<M-[>`                | Accept / next / previous Copilot suggestion            |
+| `<A-CR>` (Neovide)                         | Toggle fullscreen                                      |
 
 LazyVim's standard mappings also apply, including `<leader><space>` (find files), `<leader>/` (search), `<leader>e` (explorer), `<leader>db` / `<leader>dc` / `<leader>du` (debug), `<leader>cf` (format), and `<leader>ca` (code action).
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `:Shortcuts` | Show the shortcuts cheat sheet |
-| `:CMakeInit` | Generate `CMakeLists.txt` for the current directory |
+| Command         | Description                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| `:Shortcuts`    | Show the shortcuts cheat sheet                                                             |
+| `:CMakeInit`    | Generate `CMakeLists.txt` for the current directory                                        |
 | `:Hdd [subdir]` | `cd` into `settings.external_drive` (optionally a subdirectory), with directory completion |
-| `:DBUI` | Open the database UI |
-| `:VimBeGood` | Start the vim-be-good training game |
+| `:DBUI`         | Open the database UI                                                                       |
+| `:VimBeGood`    | Start the vim-be-good training game                                                        |
